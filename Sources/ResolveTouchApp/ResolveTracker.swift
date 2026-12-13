@@ -74,11 +74,23 @@ final class ResolveTracker {
         }
         orderedWindows = windows
 
-        // 主窗口：该进程面积最大的普通窗口。
+        // 主窗口选择（多显示器关键）：
+        // 1. 优先“鼠标所在、且窗口标题非空”的窗口（真正的项目主窗口）
+        // 2. 否则选标题非空窗口中面积最大的
+        // 3. 只有在没有标题窗口时才退回面积最大
+        // 这样不会把第二显示器上的全屏/辅助窗口误当成时间线窗口。
         let candidates = windows.filter {
             $0.pid == pid && $0.layer == 0 && $0.alpha > 0.01 && $0.frame.width > 300 && $0.frame.height > 200
         }
-        mainWindow = candidates.max(by: { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height })
+        let titled = candidates.filter { !$0.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        let mouse = CGEvent(source: nil)?.location
+        // 鼠标所在的窗口优先，无论标题是否为空：第二显示器上的达芬奇项目窗口
+        // 可能没有标题，但仍然是用户正在操作的时间线窗口。
+        let underMouse = mouse.flatMap { point in candidates.first(where: { $0.frame.contains(point) }) }
+        let primary = underMouse
+            ?? titled.max(by: { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height })
+            ?? candidates.max(by: { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height })
+        mainWindow = primary
         if mainWindow == nil {
             lastError = "未找到达芬奇主窗口"
         } else {

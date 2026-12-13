@@ -193,11 +193,11 @@ public enum CalibrationPage: String, Codable, CaseIterable, Sendable {
 
 public struct AppSettings: Codable, Equatable, Sendable {
     public var enabled: Bool = true
-    public var sensitivity: Double = 1.0
-    public var smoothing: Double = 0.35
+    public var sensitivity: Double = 0.6
+    public var smoothing: Double = 0.5
     public var invert: Bool = false
     public var outputMode: OutputMode = .optionScroll
-    public var scrollVariant: ScrollVariant = .lineOptionKey
+    public var scrollVariant: ScrollVariant = .pixelOptionKey
     public var inputSource: InputSource = .rawTouch
     public var pageGuard: Bool = true
     public var strictPageGuard: Bool = false
@@ -211,10 +211,10 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var cutRegion: NormalizedRect?
     public var fairlightRegion: NormalizedRect?
 
-    public var basePixelsPerLog: Double = 260.0
+    public var basePixelsPerLog: Double = 120.0
     public var maxEventsPerSecond: Double = 90.0
     public var idleTimeout: Double = 0.18
-    public var startThreshold: Double = 0.018
+    public var startThreshold: Double = 0.012
     public var showDiagnosticsOnLaunch: Bool = false
 
     // Premiere Pro 的时间线缩放默认是 = / -（不带修饰键）。

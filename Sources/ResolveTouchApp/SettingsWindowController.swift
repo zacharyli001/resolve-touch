@@ -31,6 +31,7 @@ final class SettingsWindowController {
             w.setContentSize(NSSize(width: 640, height: 740))
             w.minSize = NSSize(width: 600, height: 560)
             w.isReleasedWhenClosed = false
+            w.hidesOnDeactivate = true
             w.center()
             window = w
         }

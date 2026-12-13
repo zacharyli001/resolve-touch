@@ -103,9 +103,11 @@ final class SettingsTests: XCTestCase {
         let decoded = try JSONDecoder().decode(AppSettings.self, from: json)
         XCTAssertFalse(decoded.enabled)
         XCTAssertEqual(decoded.sensitivity, 2.5)
-        XCTAssertEqual(decoded.smoothing, 0.35)
+        XCTAssertEqual(decoded.smoothing, 0.5)
         XCTAssertEqual(decoded.outputMode, .optionScroll)
         XCTAssertEqual(decoded.zoomInKey.keyCode, 0x18)
+        XCTAssertEqual(decoded.scrollVariant, .pixelOptionKey)
+        XCTAssertEqual(decoded.basePixelsPerLog, 120)
     }
 
     func testSanitizeClamps() {

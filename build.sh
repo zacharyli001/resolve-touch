@@ -60,13 +60,13 @@ echo "    $(codesign -dv "$APP" 2>&1 | grep -E 'Identifier|Signature' | tr '\n' 
 
 echo "==> 5/5 清理扩展属性并打包"
 xattr -cr "$APP" || true
-rm -f "$DIST/ResolveTouch-1.0.0.zip"
-ditto -c -k --sequesterRsrc --keepParent "$APP" "$DIST/ResolveTouch-1.0.0.zip"
+rm -f "$DIST/ResolveTouch-1.0.1.zip"
+ditto -c -k --sequesterRsrc --keepParent "$APP" "$DIST/ResolveTouch-1.0.1.zip"
 
 echo ""
 echo "构建完成："
 echo "  $APP"
-echo "  $DIST/ResolveTouch-1.0.0.zip"
+echo "  $DIST/ResolveTouch-1.0.1.zip"
 echo ""
 echo "首次运行："
 echo "  1. 双击 $APP"
