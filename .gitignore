@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# SwiftPM / build
+.build/
+.spm/
+.tmp/
+.modcache/
+*.log
+*.xcuserstate
+*.dSYM/
+
+# Local build artifacts (distributed via GitHub Releases)
+dist/
+deliverable/
+research/
